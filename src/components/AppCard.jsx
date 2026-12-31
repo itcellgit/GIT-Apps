@@ -1,4 +1,4 @@
-import Badges, { hostOf } from './Badges.jsx';
+import Badges, { NewBadge, hostOf } from './Badges.jsx';
 
 export default function AppCard({ app }) {
   return (
@@ -12,7 +12,9 @@ export default function AppCard({ app }) {
         <img src={`./logos/${app.logo}`} alt="" loading="lazy" />
       </div>
       <div className="card-body">
-        <h3 className="card-title">{app.name}</h3>
+        <h3 className="card-title">
+          {app.name} <NewBadge app={app} />
+        </h3>
         <p className="card-desc">{app.description}</p>
         <Badges app={app} />
       </div>

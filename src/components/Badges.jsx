@@ -6,6 +6,10 @@ export function hostOf(url) {
   }
 }
 
+export function NewBadge({ app }) {
+  return app.isNew ? <span className="badge-new">New</span> : null;
+}
+
 export default function Badges({ app }) {
   return (
     <div className="badges">

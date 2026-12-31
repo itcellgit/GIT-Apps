@@ -2,6 +2,7 @@
 // logo: file name inside public/logos
 // access: 'public' (internet) | 'intranet' (campus network only)
 // status: 'active' | 'legacy'
+// isNew: true shows a blinking "New" badge (optional; remove it when no longer new)
 
 export const CATEGORIES = ['Institution', 'Academics', 'Administration', 'Student Services'];
 
@@ -27,6 +28,7 @@ export const APPS = [
     audience: ['Staff'],
     access: 'public',
     status: 'active',
+    isNew: true,
   },
   {
     id: 'mastersoft',

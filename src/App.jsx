@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { APPS, CATEGORIES } from './apps.js';
+import { NEW_YEAR, isNewYearSeason } from './newYear.js';
 import Header from './components/Header.jsx';
 import Toolbar from './components/Toolbar.jsx';
 import AppCard from './components/AppCard.jsx';
 import AppRow from './components/AppRow.jsx';
 import Footer from './components/Footer.jsx';
+import NewYearBanner from './components/NewYearBanner.jsx';
+import NewYearCelebration from './components/NewYearCelebration.jsx';
 
 const VIEW_KEY = 'git-apps-view';
 
@@ -16,11 +19,36 @@ function readView() {
   }
 }
 
+const CELEBRATED_KEY = `git-apps-new-year-${NEW_YEAR.year}`;
+
+// Play automatically once per browser session, and never for visitors who
+// have asked their device for reduced motion (the button still works for them).
+function shouldAutoCelebrate() {
+  if (!isNewYearSeason()) return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    return !sessionStorage.getItem(CELEBRATED_KEY);
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [view, setView] = useState(readView);
+  const [celebrating, setCelebrating] = useState(shouldAutoCelebrate);
   const searchRef = useRef(null);
+  const stopCelebration = useCallback(() => setCelebrating(false), []);
+
+  useEffect(() => {
+    if (!celebrating) return;
+    try {
+      sessionStorage.setItem(CELEBRATED_KEY, '1');
+    } catch {
+      /* storage unavailable — ignore */
+    }
+  }, [celebrating]);
 
   useEffect(() => {
     try {
@@ -72,7 +100,10 @@ export default function App() {
 
   return (
     <div className="page">
-      <Header total={APPS.length} />
+      {celebrating && <NewYearCelebration onClose={stopCelebration} />}
+      <Header total={APPS.length}>
+        {isNewYearSeason() && <NewYearBanner onCelebrate={() => setCelebrating(true)} />}
+      </Header>
 
       <main className="container main">
         <Toolbar

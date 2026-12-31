@@ -1,4 +1,4 @@
-import Badges, { hostOf } from './Badges.jsx';
+import Badges, { NewBadge, hostOf } from './Badges.jsx';
 
 export default function AppRow({ app }) {
   return (
@@ -11,7 +11,9 @@ export default function AppRow({ app }) {
       >
         <img className="row-logo" src={`./logos/${app.logo}`} alt="" loading="lazy" />
         <div className="row-main">
-          <span className="row-title">{app.name}</span>
+          <span className="row-title">
+            {app.name} <NewBadge app={app} />
+          </span>
           <span className="row-desc">{app.description}</span>
         </div>
         <div className="row-side">
